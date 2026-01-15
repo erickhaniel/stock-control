@@ -1,0 +1,10 @@
+# Eclipse
+.project
+.classpath
+.settings/
+
+# Build
+bin/
+
+# OS / Editor
+.DS_Store
