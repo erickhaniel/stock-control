@@ -22,7 +22,7 @@ public class Produto {
         this.quantidade = quantidade;
     }
 
-    @Override
+    
     public String toString() {
         return nome + " - Quantidade: " + quantidade;
     }

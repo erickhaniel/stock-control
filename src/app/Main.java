@@ -1,5 +1,6 @@
 package app;
 
+import java.util.List;
 import java.util.Scanner;
 import model.Estoque;
 import model.Produto;
@@ -23,7 +24,7 @@ public class Main {
             System.out.print("Escolha: ");
 
             opcao = sc.nextInt();
-            sc.nextLine(); // limpar buffer
+            sc.nextLine(); 
 
             switch (opcao) {
                 case 1:
@@ -45,19 +46,43 @@ public class Main {
                     break;
 
                 case 2:
-                    estoque.listarProdutos();
+                    if (estoque.listarProdutos().isEmpty()) {
+                        System.out.println("Estoque vazio.");
+                    } else {
+                        for (Produto prod : estoque.listarProdutos()) {
+                            System.out.println(prod);
+                        }
+                    }
                     break;
 
                 case 3:
-                    System.out.print("Nome do produto: ");
-                    nome = sc.nextLine();
+                    System.out.print("Digite parte do nome: ");
+                    String termo = sc.nextLine();
 
-                    Produto p = estoque.buscarPorNome(nome);
-                    if (p != null) {
-                        System.out.println(p);
-                    } else {
-                        System.out.println("Produto não encontrado.");
+                    List<Produto> sugestoes = estoque.buscarPorTrecho(termo);
+
+                    if (sugestoes.isEmpty()) {
+                        System.out.println("Nenhum produto encontrado.");
+                        break;
                     }
+
+                    System.out.println("Selecione o produto:");
+                    for (int i = 0; i < sugestoes.size(); i++) {
+                        System.out.println((i + 1) + " - " + sugestoes.get(i));
+                    }
+
+                    System.out.print("Escolha pelo número: ");
+                    int escolha = sc.nextInt();
+                    sc.nextLine();
+
+                    if (escolha < 1 || escolha > sugestoes.size()) {
+                        System.out.println("Opção inválida.");
+                        break;
+                    }
+
+                    Produto selecionado = sugestoes.get(escolha - 1);
+                    System.out.println("Produto escolhido:");
+                    System.out.println(selecionado);
                     break;
 
                 case 4:
