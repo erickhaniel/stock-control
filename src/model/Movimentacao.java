@@ -1,5 +1,7 @@
-package model;
+//package model;
 
-public class Movimentacao {
-
-}
+//public enum TipoMovimentacao {
+   // ENTRADA,
+  //  SAIDA,
+   // AJUSTE
+//}
